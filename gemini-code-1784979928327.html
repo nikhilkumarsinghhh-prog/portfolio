@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b0f19;
+            --bg-card: #151c2c;
+            --bg-hover: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --nav-bg: rgba(11, 15, 25, 0.85);
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(248, 250, 252, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .theme-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Main Container & Page Views */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.3s ease-in-out;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Utility Components */
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0f19;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Home Page Hero */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Timeline Cards (About & Experience) */
+        .timeline {
+            border-left: 2px solid var(--border);
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        /* Projects Controls & Grid */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+        }
+
+        .search-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 11px;
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Skill Cards Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            animation: pageFadeIn 0.2s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Contact Form */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none; /* Can expand to mobile menu */
+            }
+            .mobile-nav {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#" class="logo" onclick="navigateTo('home')">⚡ Portfolio.io</a>
+        <nav>
+            <a class="nav-link active" onclick="navigateTo('home')">Home</a>
+            <a class="nav-link" onclick="navigateTo('about')">About</a>
+            <a class="nav-link" onclick="navigateTo('experience')">Experience</a>
+            <a class="nav-link" onclick="navigateTo('projects')">Projects</a>
+            <a class="nav-link" onclick="navigateTo('skills')">Skills</a>
+            <a class="nav-link" onclick="navigateTo('contact')">Contact</a>
+        </nav>
+        <button class="theme-btn" onclick="toggleTheme()">☀️ / 🌙</button>
+    </header>
+
+    <!-- Main Views Container -->
+    <main>
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <section id="page-home" class="page-view active">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <p style="color: var(--accent); font-weight: 600; margin-bottom: 10px;">Hi there, I am</p>
+                    <h1>Your Name <span>Here</span></h1>
+                    <p class="page-subtitle" style="margin-bottom: 25px;">Full-Stack Developer & UI/UX Designer building high-performance modern web experiences.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <button class="btn-primary" onclick="navigateTo('projects')">Explore Projects →</button>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Contact Me</button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop" alt="Profile" class="hero-avatar">
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: ABOUT ================= -->
+        <section id="page-about" class="page-view">
+            <h1 class="page-title">About Me</h1>
+            <p class="page-subtitle">A brief introduction into my background, journey, and passion.</p>
+            
+            <p style="line-height: 1.8; color: var(--text-muted); margin-bottom: 25px;">
+                I am a passionate software engineer with hands-on experience in modern frontend frameworks, scalable backends, and responsive UI design. My goal is to build clean, fast, and accessible digital solutions.
+            </p>
+
+            <h2 style="font-size: 20px; margin-bottom: 15px;">Education Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Bachelor of Technology in Computer Science</h3>
+                        <p style="color: var(--accent); font-size: 13px; font-weight: 600;">2021 - 2025</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Graduated with Honors. Specialized in Software Engineering & Web Systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: EXPERIENCE ================= -->
+        <section id="page-experience" class="page-view">
+            <h1 class="page-title">Work Experience</h1>
+            <p class="page-subtitle">My professional journey and previous roles.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Senior Web Developer @ TechCorp</h3>
+                        <p style="color: var(--accent); font-size: 13px; font-weight: 600;">2024 - Present</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+                            Leading frontend development using React and Next.js. Improved web vitals performance by 40%.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Frontend Developer Intern @ Studio X</h3>
+                        <p style="color: var(--accent); font-size: 13px; font-weight: 600;">2023 - 2024</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+                            Designed responsive UI components and integrated RESTful APIs with JavaScript.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: PROJECTS ================= -->
+        <section id="page-projects" class="page-view">
+            <h1 class="page-title">Featured Projects</h1>
+            <p class="page-subtitle">Interactive showcase of my recent work. Click any card for details.</p>
+
+            <!-- Controls (Filter + Search) -->
+            <div class="controls-bar">
+                <div class="filter-btn-group">
+                    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+                    <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
+                    <button class="filter-btn" onclick="filterProjects('mobile', this)">Mobile</button>
+                    <button class="filter-btn" onclick="filterProjects('ai', this)">AI/Backend</button>
+                </div>
+                <input type="text" id="projectSearch" class="search-input" placeholder="Search projects..." onkeyup="searchProjects()">
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid" id="projectsContainer">
+                
+                <div class="project-card" data-category="web" onclick="openModal('E-Commerce Platform', 'A full-featured online store built with React and Stripe integration.', ['React', 'Node.js', 'Stripe'])">
+                    <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=500&auto=format&fit=crop" class="project-img" alt="Project">
+                    <div class="project-content">
+                        <h3>E-Commerce Platform</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 5px;">Full-stack web store with shopping cart and online payments.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Web</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="ai" onclick="openModal('AI Chat Assistant', 'Interactive AI conversational assistant using OpenAI API.', ['Python', 'OpenAI', 'Tailwind'])">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop" class="project-img" alt="Project">
+                    <div class="project-content">
+                        <h3>AI Chat Assistant</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 5px;">Smart conversational web bot for automated customer query resolution.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">OpenAI</span>
+                            <span class="tag">AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="mobile" onclick="openModal('Fitness Tracking App', 'Cross-platform mobile application for tracking workouts.', ['React Native', 'Firebase'])">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&auto=format&fit=crop" class="project-img" alt="Project">
+                    <div class="project-content">
+                        <h3>Fitness Tracker App</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 5px;">Real-time step and workout tracker mobile app.</p>
+                        <div class="project-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Mobile</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: SKILLS ================= -->
+        <section id="page-skills" class="page-view">
+            <h1 class="page-title">Skills & Capabilities</h1>
+            <p class="page-subtitle">Technologies and tools I specialize in.</p>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3 style="color: var(--accent);">Frontend</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">HTML5, CSS3, JavaScript, React.js, Next.js, Tailwind CSS</p>
+                </div>
+                <div class="skill-card">
+                    <h3 style="color: var(--accent);">Backend</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Node.js, Express.js, Python, REST APIs</p>
+                </div>
+                <div class="skill-card">
+                    <h3 style="color: var(--accent);">Databases</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">MongoDB, PostgreSQL, Firebase</p>
+                </div>
+                <div class="skill-card">
+                    <h3 style="color: var(--accent);">Tools</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Git, GitHub, Docker, Figma, Vercel</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: CONTACT ================= -->
+        <section id="page-contact" class="page-view">
+            <h1 class="page-title">Get In Touch</h1>
+            <p class="page-subtitle">Have a project or opportunity? Send me a message!</p>
+
+            <div class="contact-box">
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea class="form-control" rows="5" required placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message 🚀</button>
+                </form>
+
+                <div style="background: var(--bg-card); padding: 25px; border-radius: 12px; border: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 15px;">Contact Info</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">📧 Email: email@example.com</p>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">📱 Phone: +91 98765 43210</p>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">📍 Location: New Delhi, India</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Dialog Popup -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle" style="margin-bottom: 10px;">Project Title</h2>
+            <p id="modalDesc" style="color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">Project details...</p>
+            <div id="modalTags" class="project-tags" style="margin-bottom: 25px;"></div>
+            <a href="#" class="btn-primary">View Live Demo 🔗</a>
+        </div>
+    </div>
+
+    <!-- Multi-Page Router & Interactive Logic -->
+    <script>
+        // 1. Page Router Logic
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update active state in Navigation Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.innerText.toLowerCase() === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Dark/Light Theme Switcher
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }
+
+        // 3. Project Filter Logic
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Project Search Filter
+        function searchProjects() {
+            const query = document.getElementById('projectSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.project-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 5. Interactive Modal System
+        function openModal(title, desc, tags) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(t => {
+                tagsContainer.innerHTML += `<span class="tag">${t}</span>`;
+            });
+
+            document.getElementById('projectModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(e) {
+            const modal = document.getElementById('projectModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 6. Form Submission Simulation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent successfully.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
